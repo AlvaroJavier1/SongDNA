@@ -16,7 +16,7 @@ export function GenrePage() {
     <Loadable state={state}>
       {(genre) => (
         <>
-          <p className="font-mono text-xs tracking-widest">
+          <p className="wrap-break-word text-4xl font-black uppercase leading-[0.92] tracking-tight min-[420px]:text-5xl sm:text-6xl md:text-8xl">
             <Link to="/" className="underline">
               GÉNEROS
             </Link>{" "}

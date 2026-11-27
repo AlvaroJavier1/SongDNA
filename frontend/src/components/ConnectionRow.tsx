@@ -20,11 +20,11 @@ export function ConnectionRow({ song, connection }: Props) {
     sourceUrl && /^https?:\/\//i.test(sourceUrl) ? sourceUrl : null;
   return (
     <li className="flex flex-col gap-2 border-2 border-ink py-4 last:border-b-0">
-      <div className="flex items-center gap-4">
+      <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
         <div className="flex size-16 flex-none items-center justify-center bg-hot">
           <div className="size-9 rounded-full bg-ink" />
         </div>
-        <div className="flex-1">
+        <div className="min-w-0 flex-1 basis-40">
           <Link
             to={`/canciones/${song.id}`}
             className="block text-2xl font-black uppercase leading-none hover:text-hot focus-visible:outline-4 focus-visible:outline-hot"

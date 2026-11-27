@@ -17,7 +17,7 @@ export function SongPage() {
     <Loadable state={state}>
       {(song) => (
         <article>
-          <h1 className="text-5xl font-black uppercase leading-[0.92] tracking-tight sm:text-6xl">
+          <h1 className="wrap-break-word text-4xl font-black uppercase leading-[0.92] tracking-tight min-[420px]:text-5xl sm:text-6xl">
             {song.title}
           </h1>
           <div className="mt-3 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">

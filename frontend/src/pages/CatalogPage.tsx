@@ -14,7 +14,7 @@ export function CatalogPage() {
     <Loadable state={songs}>
       {(list) => (
         <>
-          <h1 className="text-6xl font-black uppercase leading-[0.92] tracking-tight sm:text-8xl">
+          <h1 className="wrap-break-word text-4xl font-black uppercase leading-[0.92] tracking-tight min-[420px]:text-5xl sm:text-6xl md:text-8xl">
             Canciones
           </h1>
           <p className="mt-3 font-mono text-xs tracking-widest text-hot">

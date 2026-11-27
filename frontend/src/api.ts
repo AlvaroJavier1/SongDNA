@@ -38,7 +38,7 @@ export const getSongs = () => request<Song[]>("/songs");
 export const getSong = (id: number) => request<SongDetail>(`/songs/${id}`);
 export const getGenres = () => request<GenreWithCount[]>("/genres");
 export const getGenre = (slug: string) =>
-  request<GenreDetail>(`/genre/${encodeURIComponent(slug)}`);
+  request<GenreDetail>(`/genres/${encodeURIComponent(slug)}`);
 export const getArtists = () => request<ArtistWithCount[]>("/artists");
 export const getArtist = (id: number) =>
   request<ArtistDetail>(`/artists/${id}`);

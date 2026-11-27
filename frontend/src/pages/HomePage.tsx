@@ -14,7 +14,7 @@ export function HomePage() {
   useDocumentTitle();
   return (
     <>
-      <h1 className="text-5xl font-black uppercase leading-[0.92] tracking-tight sm:text-6xl">
+      <h1 className="wrap-break-word text-4xl font-black uppercase leading-[0.92] tracking-tight min-[420px]:text-5xl sm:text-6xl">
         Bienvenido a SongDNA
       </h1>
       <p className="mt-4 font-mono text-sm leading-relaxed">
@@ -62,19 +62,19 @@ export function HomePage() {
             <>
               <nav
                 aria-label="Índice de letras"
-                className="mt-3 flex flex-wrap gap-x-2 font-mono text-xs tracking-widest"
+                className="-ml-2 mt-3 flex flex-wrap font-mono text-xs tracking-widest"
               >
                 {ALPHABET.map((l) =>
                   active.has(l) ? (
                     <a
                       key={l}
                       href={`#letra-${l}`}
-                      className="font-bold underline"
+                      className="px-2 py-1.5 font-bold underline focus-visible:outline-4 focus-visible:outline-hot"
                     >
                       {l}
                     </a>
                   ) : (
-                    <span key={l} className="text-ink-soft/50">
+                    <span key={l} className="px-2 py-1.5 text-ink-soft/50">
                       {l}
                     </span>
                   ),
