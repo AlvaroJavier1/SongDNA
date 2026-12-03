@@ -1,4 +1,4 @@
-export type ConnectionType = "SAMPLE" | "INTERPOLATION" | "COVER" | "RERMIX";
+export type ConnectionType = "SAMPLE" | "INTERPOLATION" | "COVER" | "REMIX";
 
 export interface Artist {
   id: number;

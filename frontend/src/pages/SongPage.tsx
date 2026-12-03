@@ -24,7 +24,7 @@ export function SongPage() {
             <p className="text-2xl">
               <ArtistLinks artists={song.artists} />
             </p>
-            <p className="font-mono text-sm text-hot">
+            <p className="font-mono text-sm text-ember">
               {song.year}
               {song.year && song.genre && " / "}
               {song.genre && (

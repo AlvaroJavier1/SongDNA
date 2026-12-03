@@ -9,7 +9,7 @@ export function ArtistLinks({ artists }: { artists: Artist[] }) {
           {i > 0 && ", "}
           <Link
             to={`/artistas/${a.id}`}
-            className="underline hover:text-hot focus-visible:outline-4 focus-visible:outline-hot"
+            className="underline hover:text-ember focus-visible:outline-4 focus-visible:outline-hot"
           >
             {a.name}
           </Link>

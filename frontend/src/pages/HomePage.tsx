@@ -36,7 +36,7 @@ export function HomePage() {
                     className="inline-block border-2 border-ink px-3.5 py-2 text-sm font-black uppercase hover:bg-ink hover:text-paper focus-visible:outline-4 focus-visible:outline-hot"
                   >
                     {g.name}{" "}
-                    <span className="font-mono font-normal text-hot">
+                    <span className="font-mono font-normal text-ember">
                       {g._count.songs}
                     </span>
                   </Link>
@@ -93,7 +93,7 @@ export function HomePage() {
                         to={`/artistas/${a.id}`}
                         className="flex items-baseline gap-4 border-t-2 border-ink py-2.5 hover:bg-ink hover:text-paper focus-visible:outline-4 focus-visible:outline-hot"
                       >
-                        <span className="w-9 text-3xl font-black text-hot">
+                        <span className="w-9 text-3xl font-black text-ember">
                           {i === 0 ? letter : ""}
                         </span>
                         <span className="flex-1 text-lg">{a.name}</span>

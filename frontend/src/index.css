@@ -1,14 +1,26 @@
 @import "tailwindcss";
 
 @theme{
+
+  --text-display: clamp(2.25rem, 9vw, 4.5rem);
+  --text-display--line-height: 0.92;
+  --text-display--letter-spacing: -0.02em;
+  --text-display--font-weight: 900;
+
+  --text-hero: clamp(2.5rem, 12vw, 6rem);
+  --text-hero--line-height: 0.92;
+  --text-hero--letter-spacing: -0.02em;
+  --text-hero--font-weight: 900;
+
   --color-paper: #f2efe9;
   --color-ink: #121110;
   --color-ink-soft: #6b665d;
   --color-hot: #ff4a1c;
 
-  --color-sample: #ff4a1c;
+  --color-ember: #c2330a;
+  --color-sample: #c2330a;
   --color-interpolation: #2b4cff;
-  --color-cover: #0f8a5f;
+  --color-cover: #0b6e4b;
   --color-remix: #8a2cff;
 
   --font-display: "Archivo", sans-serif;
@@ -16,7 +28,8 @@
 }
 
 @layer base {
-  body{
-    @apply bg-paper text-ink font-display;
+  :focus-visible {
+    outline: 4px solid var(--color-hot);
+    outline-offset: 2px;
   }
 }

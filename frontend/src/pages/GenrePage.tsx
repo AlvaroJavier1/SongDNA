@@ -25,7 +25,7 @@ export function GenrePage() {
           <h1 className="mt-4 text-6xl font-black uppercase leading-[0.92] tracking-tight sm:text-8xl">
             {genre.name}
           </h1>
-          <p className="mt-3 font-mono text-xs tracking-widest text-hot">
+          <p className="mt-3 font-mono text-xs tracking-widest text-ember">
             {songCount(genre.songs.length)}
           </p>
           <div className="my-6">
