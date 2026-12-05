@@ -29,7 +29,7 @@ async function request<T>(path: string): Promise<T> {
 
   if (!res.ok) {
     const body = await res.json().catch(() => null);
-    throw new Error(body?.error ?? `Error ${res.status}`);
+    throw new ApiError(res.status, body?.error ?? `Error ${res.status}`);
   }
   return res.json() as Promise<T>;
 }
