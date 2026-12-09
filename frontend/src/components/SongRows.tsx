@@ -16,7 +16,7 @@ export function SongRows({ songs, showGenre = false }: Props) {
         <li key={s.id} className="border-b-2 border-ink">
           <Link
             to={`/canciones/${s.id}`}
-            className="block py-4 hover:text-paper focus-visible:outline-4 focus-visible:outline-hot"
+            className="block py-4 hover:text-paper"
           >
             <span className="block text-3xl font-black uppercase leading-none">
               {s.title}

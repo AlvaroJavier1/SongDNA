@@ -56,7 +56,7 @@ export function ConnectionRow({ song, connection }: Props) {
 
       {story && (
         <div className="mt-4 border-l-4 border-hot pl-4">
-          <p className="font-mono text-xs tracking-widest text-ink-soft">
+          <p className="eyebrow text-ink-soft">
             HISTORIA
           </p>
           <p className="mt-1 max-w-prose leading-relaxed">{story}</p>

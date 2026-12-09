@@ -15,7 +15,7 @@ export function ConnectionList({
 }) {
   return (
     <section className="mt-6">
-      <h2 className="font-mono text-xs tracking-widest">{title}</h2>
+      <h2 className="eyebrow">{title}</h2>
       {items.length === 0 ? (
         <p className="mt-3 text-ink-soft">Aún sin conexiones</p>
       ) : (
