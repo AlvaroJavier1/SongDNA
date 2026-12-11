@@ -1,3 +1,4 @@
+import { slugify } from "../utils/slug.js";
 import type { Request, Response } from "express";
 import { prisma } from "../db.js";
 import { songInclude } from "../utils/includes.js";
@@ -12,7 +13,7 @@ export async function getAllGenres(req: Request, res: Response) {
 }
 
 export async function getGenreBySlug(req: Request, res: Response) {
-  const slug = req.params.slug as string;
+  const slug = slugify(req.params.slug as string);
 
   const genre = await prisma.genre.findUnique({
     where: { slug },
