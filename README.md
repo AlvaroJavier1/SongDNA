@@ -28,7 +28,7 @@ SongDNA/
 
 ## Estado actual
 
-- **Backend:** CRUD de canciones y conexiones, listados de géneros y artistas, validación de datos, manejo de errores centralizado, CORS y health check.
+- **Backend:** CRUD de canciones y conexiones, listados de géneros y artistas, validación de datos, manejo de errores centralizado, escritura protegida con una clave de administrador, CORS y health check.
 - **Frontend:** portada con géneros y directorio de artistas de la A a la Z, catálogo de canciones, páginas de género y de artista, y la ficha de canción con sus samples, la historia de cada uno y su fuente.
 - **Pendiente:** datos reales de samples, formulario para agregar canciones y conexiones, buscador y despliegue.
 
@@ -74,12 +74,15 @@ cd backend
 pnpm install
 ```
 
-Crea un archivo `.env` dentro de `backend/`:
+Copia `backend/.env.example` como `backend/.env` y ajusta los valores:
 
 ```
 DATABASE_URL="postgresql://postgres:songdna@localhost:5432/songdna"
 DIRECT_URL="postgresql://postgres:songdna@localhost:5432/songdna"
+ADMIN_API_KEY="una-clave-larga-y-secreta"
 ```
+
+Genera la clave con `openssl rand -hex 32`. Si `ADMIN_API_KEY` no está definida, la API arranca pero rechaza toda escritura con un error `503`.
 
 Aplica las migraciones, genera el cliente de Prisma y levanta el servidor:
 
@@ -150,7 +153,7 @@ VITE_API_URL=http://localhost:3000
 | Método | Ruta             | Descripción                                                          |
 |--------|------------------|-----------------------------------------------------------------------|
 | GET    | `/genres`        | Géneros que tienen canciones, con su cantidad                          |
-| GET    | `/genres/:slug`  | Un género (por su `slug`) con sus canciones                            |
+| GET    | `/genres/:slug`  | Un género con sus canciones. Acepta el `slug` (`hip-hop`) o el nombre (`Hip Hop`) |
 | GET    | `/artists`       | Artistas que tienen canciones, ordenados por nombre, con su cantidad   |
 | GET    | `/artists/:id`   | Un artista con sus canciones                                           |
 
@@ -161,6 +164,16 @@ VITE_API_URL=http://localhost:3000
 | GET    | `/`        | Mensaje de bienvenida de la API                            |
 | GET    | `/health`  | Verifica que el servidor y la base de datos estén activos  |
 
+## Escritura protegida
+
+Las lecturas (`GET`) son públicas. Crear, editar y borrar (`POST`, `PATCH` y `DELETE`) exigen la clave de administrador en el encabezado `Authorization`:
+
+```
+Authorization: Bearer <ADMIN_API_KEY>
+```
+
+La clave se define en la variable de entorno `ADMIN_API_KEY` del backend. Sin clave o con una equivocada, la API responde `401`. Si el servidor no tiene la variable configurada, responde `503` y toda escritura queda deshabilitada. La clave nunca debe ir en el frontend ni en el repositorio.
+
 ## Ejemplos
 
 ### Crear una canción
@@ -169,6 +182,7 @@ Los artistas y el género se indican por nombre. Si no existen, se crean solos.
 
 ```json
 POST /songs
+Authorization: Bearer <ADMIN_API_KEY>
 {
   "title": "Under Pressure",
   "artists": ["Queen", "David Bowie"],
@@ -183,6 +197,7 @@ Campos opcionales: `genre`, `year`, `coverUrl`, `spotifyId` y `youtubeId`. En `P
 
 ```json
 POST /connections
+Authorization: Bearer <ADMIN_API_KEY>
 {
   "sourceSongId": 2,
   "derivativeSongId": 1,
@@ -212,7 +227,7 @@ Los errores de validación agregan el detalle de cada campo:
 }
 ```
 
-Códigos usados: `400` (datos inválidos, id que no es número, canción inexistente en una conexión), `404` (recurso o ruta no encontrados) y `409` (registro duplicado).
+Códigos usados: `400` (datos inválidos, id que no es número, canción inexistente en una conexión), `401` (falta la clave de administrador o es incorrecta), `404` (recurso o ruta no encontrados), `409` (registro duplicado) y `503` (escritura deshabilitada porque el servidor no tiene clave configurada).
 
 ## Autor
 
