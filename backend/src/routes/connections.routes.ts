@@ -12,6 +12,7 @@ import {
   createConnectionSchema,
   updateConnectionSchema,
 } from "../schemas/connection.schema.js";
+import { requireAdmin } from "../middleware/requireAdmin.js";
 
 const router = Router();
 
@@ -19,8 +20,18 @@ router.param("id", validateIdParam);
 
 router.get("/", getAllConnections);
 router.get("/:id", getConnectionById);
-router.post("/", validate(createConnectionSchema), createConnection);
-router.patch("/:id", validate(updateConnectionSchema), updateConnection);
-router.delete("/:id", deleteConnection);
+router.post(
+  "/",
+  requireAdmin,
+  validate(createConnectionSchema),
+  createConnection,
+);
+router.patch(
+  "/:id",
+  requireAdmin,
+  validate(updateConnectionSchema),
+  updateConnection,
+);
+router.delete("/:id", requireAdmin, deleteConnection);
 
 export default router;
